@@ -6,7 +6,7 @@ Stdlib only. Deterministic: the same bytes on every run.
 import os
 import tempfile
 
-ENTRY = "I need this 9-line helper for my lockfile, not my code: it holds two versions of the same logger, and they need a translator to argue about timestamps."
+ENTRY = "I need this 9-line helper for my lockfile, not my code: it holds two versions of the same logger, and they need a translator to argue about timestamps at 3 a.m."
 
 MAX_CHARS = 200
 
@@ -21,6 +21,8 @@ def main():
         )
     if "\n" in ENTRY or "\r" in ENTRY:
         raise SystemExit("entry must be a single line")
+    if not ENTRY.strip():
+        raise SystemExit("entry must not be only whitespace")
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(
         dir=OUTPUT_DIR, prefix=".entry-", suffix=".tmp"
