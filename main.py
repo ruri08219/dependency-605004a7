@@ -19,6 +19,7 @@ def validate(text):
         raise ValueError("entry exceeds the character limit")
     if "\n" in text or "\r" in text:
         raise ValueError("entry spans more than one line")
+    text.encode("utf-8")  # the gate reads the file as UTF-8
 
 
 def emit():
